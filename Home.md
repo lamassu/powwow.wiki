@@ -29,6 +29,15 @@ k/v store
 * key is {binId, counter}
 * values are records encrypted with bin secret key
 
+user
+----
+
+**user** is an entity authorized to to have a role in the system. This does not include the storage service, which sees only userIds, not public keys.
+
+* id is uuid
+* public key (known to other users)
+* private key
+
 API
 ===
 

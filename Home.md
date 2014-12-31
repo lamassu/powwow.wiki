@@ -53,6 +53,8 @@ getBinKey(binId, userId) -> {encrypted bin key}
 
 getBinRecs(binId, lastCounter) -> [ {rec}, ... ]
 
+putBin(binId, topicId, keyring) -> 200 Success
+
 # Keep trying to post on failure, this is idempotent.
 # However, all records must be in order, and client
 # can't skip a counter number.

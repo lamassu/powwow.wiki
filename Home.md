@@ -45,9 +45,9 @@ Just got online, sync everything up
 -----------------------------------
 
 ```
-for each topicKey:
+forEach topicKey:
   getTopicBins(topicKeys) -> binHeaders
-  for each binHeader in binHeaders:
+  forEach binHeader in binHeaders:
     if binHeader.count > cachedBinCount(binHeader.id):
       getBinIds(binHeader.id) -> binIds
         uncachedBins(binIds) -> requestedBinIds

@@ -34,7 +34,7 @@ API
 
 ```
 getTopicBins([ topicId, ... ]) -> [ {topicId, binId, lastCounter}, ... ]
-getBinKey(binId, publicKey) -> {encrypted bin key}
+getBinKey(binId, userId) -> {encrypted bin key}
 getBinRecs(binId, lastCounter) -> [ {rec}, ... ]
 ```
 
@@ -51,6 +51,10 @@ forEach topicKey:
     cachedLastCounter(binHeader.id) -> lastCounter
     if !lastCounter || binHeader.lastCounter > lastCounter:
       getBinRecs(binHeader.id, lastCounter) -> binRecs
-      cache(binRecs)
+      if !lastCounter:
+        getBinKey(binHeader.id, userId) -> encryptedBinKey
+        decrypt(publicKey, encrytpedBinKey) -> binSecret 
+        cacheBinSecret(binId, binSecret)
+      decryptAndCache(binRecs)
 ```
 

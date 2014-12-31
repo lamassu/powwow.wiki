@@ -7,6 +7,7 @@ topic
 * id is uuid
 * clients will have to know the specific uuids
 * [ bin, ... ]
+* topicHash is sha256 hash of sorted binIds in topic
 
 bin
 ---
@@ -42,7 +43,7 @@ API
 ===
 
 ```
-getTopicBins([ topicId, ... ]) -> [ {topicId, binId, lastCounter}, ... ]
+getTopicBins([ {topicId, topicHash}, ... ]) -> [ {topicId, binId, lastCounter}, ... ]
 getBinKey(binId, userId) -> {encrypted bin key}
 getBinRecs(binId, lastCounter) -> [ {rec}, ... ]
 ```
@@ -54,16 +55,17 @@ Just got online, sync everything up
 -----------------------------------
 
 ```
-forEach topicKey:
-  getTopicBins(topicKeys) -> binHeaders
-  forEach binHeader in binHeaders:
-    cachedLastCounter(binHeader.id) -> lastCounter
-    if !lastCounter || binHeader.lastCounter > lastCounter:
-      getBinRecs(binHeader.id, lastCounter) -> binRecs
-      if !lastCounter:
-        getBinKey(binHeader.id, userId) -> encryptedBinKey
-        decrypt(publicKey, encrytpedBinKey) -> binSecret 
-        cacheBinSecret(binId, binSecret)
-      decryptAndCache(binRecs)
+getTopicBins([ {topicId, topicHash}, ... ]) -> binHeaders
+forEach binHeader in binHeaders:
+  cachedLastCounter(binHeader.id) -> lastCounter
+  if !lastCounter || binHeader.lastCounter > lastCounter:
+    getBinRecs(binHeader.id, lastCounter) -> binRecs
+    if !lastCounter:
+      getBinKey(binHeader.id, userId) -> encryptedBinKey
+      decrypt(publicKey, encrytpedBinKey) -> binSecret 
+      cacheBinSecret(binId, binSecret)
+    decryptAndCache(binRecs)
 ```
 
+
+  

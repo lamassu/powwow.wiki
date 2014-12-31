@@ -11,7 +11,9 @@ topic
 bin
 ---
 
+* a bin is unique to a single thread running the client
 * id is uuid
+* counter strictly increases on each new message
 * keyring
 * k/v records
 
@@ -23,19 +25,17 @@ secret key for bin is encrypted to all subscribers' public keys
 k/v store
 ----------
 
-* records are {id, rec}
-* ids are uuids (probably better than hashes of content here)
+* records are {key, value}
+* key is {binId, counter}
 * values are records encrypted with bin secret key
 
 API
 ===
 
 ```
-getTopicBins([ topicId, ... ]) -> [ {topicId, binId, recordCount}, ... ]
-getBinCount(binId) -> count
-getBinIds(binId) -> [ {key}, ... ]
-getBin(binId) -> { {keyring}, [ {rec}, ... ] }
-getBinRecs(binId, [ {key}, ... ]) -> [ {rec}, ... ]
+getTopicBins([ topicId, ... ]) -> [ {topicId, binId, lastCounter}, ... ]
+getBinKey(binId, publicKey) -> {encrypted bin key}
+getBinRecs(binId, lastCounter) -> [ {rec}, ... ]
 ```
 
 Client Operations
@@ -48,10 +48,9 @@ Just got online, sync everything up
 forEach topicKey:
   getTopicBins(topicKeys) -> binHeaders
   forEach binHeader in binHeaders:
-    if binHeader.count > cachedBinCount(binHeader.id):
-      getBinIds(binHeader.id) -> binIds
-        uncachedBins(binIds) -> requestedBinIds
-        getBinRecs(requestedBinIds) -> binRecs
-          cache(binRecs)
+    cachedLastCounter(binHeader.id) -> lastCounter
+    if !lastCounter || binHeader.lastCounter > lastCounter:
+      getBinRecs(binHeader.id, lastCounter) -> binRecs
+      cache(binRecs)
 ```
 

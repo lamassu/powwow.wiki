@@ -4,14 +4,14 @@ Structure
 topic
 -----
 
-* key is uuid
+* id is uuid
 * clients will have to know the specific uuids
 * [ bin, ... ]
 
 bin
 ---
 
-* key is uuid
+* id is uuid
 * keyring
 * k/v records
 
@@ -23,15 +23,15 @@ secret key for bin is encrypted to all subscribers' public keys
 k/v store
 ----------
 
-* records are {key, rec}
-* keys are uuids (probably better than hashes of content here)
+* records are {id, rec}
+* ids are uuids (probably better than hashes of content here)
 * values are records encrypted with bin secret key
 
 API
 ===
 
 ```
-getTopicBins(topic) -> [ {binId, recordCount}, ... ]
+getTopicBins([ topicId, ... ]) -> [ {topicId, binId, recordCount}, ... ]
 getBinCount(binId) -> count
 getBinKeys(binId) -> [ {key}, ... ]
 getBin(binId) -> { {keyring}, [ {rec}, ... ] }
@@ -40,3 +40,17 @@ getBinRecs(binId, [ {key}, ... ]) -> [ {rec}, ... ]
 
 Client Operations
 =================
+
+Just got online, sync up everything
+-----------------------------------
+
+for each topicKey:
+  getTopicBins(topicKeys) -> binHeader
+  for each binHeader:
+    if binHeader.count > cachedBinCount(binHeader.id):
+      getBinIds(binHeader.id) -> binIds
+        uncachedBins(binIds) -> requestedBinIds
+        getBinRecs(requestedBinIds) -> binRecs
+          cache(binRecs)
+
+

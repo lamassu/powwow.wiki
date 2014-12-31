@@ -4,12 +4,14 @@ Structure
 topic
 -----
 
-* key (name encrypted with account's symmetric key)
+* key is uuid
+* clients will have to know the specific uuids
 * [ bin, ... ]
 
 bin
 ---
 
+* key is uuid
 * keyring
 * k/v records
 
@@ -35,3 +37,6 @@ getBinKeys(binId) -> [ {key}, ... ]
 getBin(binId) -> { {keyring}, [ {rec}, ... ] }
 getBinRecs(binId, [ {key}, ... ]) -> [ {rec}, ... ]
 ```
+
+Client Operations
+=================

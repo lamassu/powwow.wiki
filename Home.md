@@ -55,6 +55,8 @@ getBinRecs(binId, lastCounter) -> [ {rec}, ... ]
 
 putBinRecs(binId, [ {rec}, ... ]) -> 200 Success
 # Keep trying to post on failure, this is idempotent
+# However, all records must be in order, and client
+# can't skip a counter number.
 ```
 
 Client Operations

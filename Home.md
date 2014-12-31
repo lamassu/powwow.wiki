@@ -15,6 +15,9 @@ bin
 * a bin is unique to a single thread running the client
 * id is uuid
 * counter strictly increases on each new message
+* time created -- set by servers, not authoritative, just used to help reduce old bin downloads. 
+Servers should not consider this an exact value, and should add a delta when retrieving records. 
+Clients are only up-to-date when their topicHashes match the server's.
 * keyring
 * k/v records
 
@@ -43,7 +46,7 @@ API
 ===
 
 ```
-getTopicBins([ {topicId, topicHash}, ... ]) -> 
+getTopicBins([ {topicId, topicHash, lastTimestamp}, ... ]) -> 
   [ {topicId, binId, lastCounter}, ... ]
 
 getBinKey(binId, userId) -> {encrypted bin key}

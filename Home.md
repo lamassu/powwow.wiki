@@ -41,9 +41,10 @@ getBinRecs(binId, [ {key}, ... ]) -> [ {rec}, ... ]
 Client Operations
 =================
 
-Just got online, sync up everything
+Just got online, sync everything up
 -----------------------------------
 
+```
 for each topicKey:
   getTopicBins(topicKeys) -> binHeader
   for each binHeader:
@@ -52,5 +53,5 @@ for each topicKey:
         uncachedBins(binIds) -> requestedBinIds
         getBinRecs(requestedBinIds) -> binRecs
           cache(binRecs)
-
+```
 

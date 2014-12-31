@@ -52,6 +52,9 @@ getTopicBins([ {topicId, topicHash, lastTimestamp}, ... ]) ->
 getBinKey(binId, userId) -> {encrypted bin key}
 
 getBinRecs(binId, lastCounter) -> [ {rec}, ... ]
+
+putBinRecs(binId, [ {rec}, ... ]) -> 200 Success
+# Keep trying to post on failure, this is idempotent
 ```
 
 Client Operations

@@ -33,7 +33,7 @@ API
 ```
 getTopicBins([ topicId, ... ]) -> [ {topicId, binId, recordCount}, ... ]
 getBinCount(binId) -> count
-getBinKeys(binId) -> [ {key}, ... ]
+getBinIds(binId) -> [ {key}, ... ]
 getBin(binId) -> { {keyring}, [ {rec}, ... ] }
 getBinRecs(binId, [ {key}, ... ]) -> [ {rec}, ... ]
 ```

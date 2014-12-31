@@ -43,16 +43,21 @@ API
 ===
 
 ```
-getTopicBins([ {topicId, topicHash}, ... ]) -> [ {topicId, binId, lastCounter}, ... ]
+getTopicBins([ {topicId, topicHash}, ... ]) -> 
+  [ {topicId, binId, lastCounter}, ... ]
+
 getBinKey(binId, userId) -> {encrypted bin key}
+
 getBinRecs(binId, lastCounter) -> [ {rec}, ... ]
 ```
 
 Client Operations
 =================
 
-Just got online, sync everything up
------------------------------------
+Retrieve latest records
+-----------------------
+
+*This works for booting up for the first time, too.*
 
 ```
 getTopicBins([ {topicId, topicHash}, ... ]) -> binHeaders

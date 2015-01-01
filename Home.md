@@ -70,7 +70,7 @@ Retrieve latest records
 *This works for booting up for the first time, too.*
 
 ```
-getTopicBins([ {topicId, topicHash}, ... ]) -> binHeaders
+getTopicBins([ {topicId, topicHash, lastTimestamp}, ... ]) -> binHeaders
 forEach binHeader in binHeaders:
   cachedLastCounter(binHeader.id) -> lastCounter
   if !lastCounter || binHeader.lastCounter > lastCounter:

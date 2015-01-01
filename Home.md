@@ -1,86 +1,21 @@
 Structure
 =======
 
-topic
------
+topicId
+-------
 
-* id is uuid.
-* clients will have to know the specific uuids.
-* a topic is a set of bins
+* topicId is uuid.
+* Users will have to know the specific uuids.
+* Each user has its own keyTopicId which is communicated to other user during pairing. All new encrypted keys for the user are sent to this topic.
+* Each group of users has its own groupTopicId. This is where users in the group can learn about new topics.
 
-bin
----
+Flow
+====
 
-* a bin is unique to a single client thread.
-* id is uuid.
-* keyring
-* k/v records
-
-keyring
---------
-
-secret key for bin is encrypted to all subscribers' public keys
-
-k/v store
-----------
-
-* records are {key, value}.
-* key is {binId, counter}.
-* counter is client issued because it's local and updates could be frequent.
-* values are records encrypted with bin secret key.
-
-user
-----
-
-**user** is an entity authorized to to have a role in the system. This does not include the storage service, which sees only userIds, not public keys.
-
-* id is uuid.
-* public key (known to other users).
-* private key.
-
-API
-===
-
-```
-# Only returns 
-getTopicBins([ {topicId}, ... ]) -> 
-  [ {topicId, binId, lastBinCounter}, ... ]
-
-getBinKey(binId, userId) -> {encrypted bin key}
-
-getBinRecs(binId, lastCounter) -> [ {rec}, ... ]
-
-putBin(binId, topicId, keyring) -> 200 Success
-
-# Keep trying to post on failure, this is idempotent.
-# However, all records must be in order, and client
-# can't skip a counter number.
-putBinRecs(binId, [ {rec}, ... ]) -> 200 Success
-
-addBinKeys([ {binId, [ {userId, encrypted key}, ... ]}, ... ]) ->
-  200 Success
-```
-
-Client Operations
-=================
-
-Retrieve latest records
------------------------
-
-*This works for booting up for the first time, too.*
-
-```
-getTopicBins([ {topicId}, ... ]) -> binHeaders
-forEach binHeader in binHeaders:
-  cachedLastCounter(binHeader.id) -> lastCounter
-  if !lastCounter || binHeader.lastCounter > lastCounter:
-    getBinRecs(binHeader.id, lastCounter) -> binRecs
-    if !lastCounter:
-      getBinKey(binHeader.id, userId) -> encryptedBinKey
-      decrypt(publicKey, encrytpedBinKey) -> binSecret 
-      cacheBinSecret(binId, binSecret)
-    decryptAndCache(binRecs)
-```
-
-
-  
+1. User Bob joins system via pairing. Bob subscribes to his keyTopicId and groupTopicId.
+2. As part of pairing process, other users encrypt symmetric keys for group topics to Bob's public key.
+3. Bob pulls all the symmetric keys from his keyTopic and decrypts the keys.
+4. Bob pulls all of the topicIds from groupTopic.
+5. Bob subscribes to all the new topics from the previous step.
+6. Bob gets all the events from the new topics and decrypts their contents with the associated symmetric keys.
+7. Bob is now up to date and can continue processing and publishing events.

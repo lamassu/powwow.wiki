@@ -4,20 +4,15 @@ Structure
 topic
 -----
 
-* id is uuid
-* clients will have to know the specific uuids
-* [ bin, ... ]
-* topicHash is sha256 hash of sorted binIds in topic
+* id is uuid.
+* clients will have to know the specific uuids.
+* a topic is a set of bins
 
 bin
 ---
 
-* a bin is unique to a single thread running the client
-* id is uuid
-* counter strictly increases on each new message
-* time created -- set by servers, not authoritative, just used to help reduce old bin downloads. 
-Servers should not consider this an exact value, and should add a delta when retrieving records. 
-Clients are only up-to-date when their topicHashes match the server's.
+* a bin is unique to a single client thread.
+* id is uuid.
 * keyring
 * k/v records
 
@@ -29,25 +24,27 @@ secret key for bin is encrypted to all subscribers' public keys
 k/v store
 ----------
 
-* records are {key, value}
-* key is {binId, counter}
-* values are records encrypted with bin secret key
+* records are {key, value}.
+* key is {binId, counter}.
+* counter is client issued because it's local and updates could be frequent.
+* values are records encrypted with bin secret key.
 
 user
 ----
 
 **user** is an entity authorized to to have a role in the system. This does not include the storage service, which sees only userIds, not public keys.
 
-* id is uuid
-* public key (known to other users)
-* private key
+* id is uuid.
+* public key (known to other users).
+* private key.
 
 API
 ===
 
 ```
-getTopicBins([ {topicId, topicHash, lastTimestamp}, ... ]) -> 
-  [ {topicId, binId, lastCounter}, ... ]
+# Only returns 
+getTopicBins([ {topicId}, ... ]) -> 
+  [ {topicId, binId, lastBinCounter}, ... ]
 
 getBinKey(binId, userId) -> {encrypted bin key}
 
@@ -70,7 +67,7 @@ Retrieve latest records
 *This works for booting up for the first time, too.*
 
 ```
-getTopicBins([ {topicId, topicHash, lastTimestamp}, ... ]) -> binHeaders
+getTopicBins([ {topicId}, ... ]) -> binHeaders
 forEach binHeader in binHeaders:
   cachedLastCounter(binHeader.id) -> lastCounter
   if !lastCounter || binHeader.lastCounter > lastCounter:

@@ -4,10 +4,10 @@ Structure
 topicId
 -------
 
-* topicId is uuid.
+* Each **topicId** is a UUID.
 * Users will have to know the specific uuids.
-* Each user has its own keyTopicId which is communicated to other user during pairing. All new encrypted keys for the user are sent to this topic.
-* Each group of users has its own groupTopicId. This is where users in the group can learn about new topics.
+* Each user has its own **keyTopicId** which is communicated to other user during pairing. All new encrypted keys for the user are sent to this topic.
+* Each group of users has its own **groupTopicId**. This is where users in the group can learn about new topics.
 
 Flow
 ====

@@ -56,6 +56,9 @@ putBin(binId, topicId, keyring) -> 200 Success
 # However, all records must be in order, and client
 # can't skip a counter number.
 putBinRecs(binId, [ {rec}, ... ]) -> 200 Success
+
+addBinKeys([ {binId, [ {userId, encrypted key}, ... ]}, ... ]) ->
+  200 Success
 ```
 
 Client Operations

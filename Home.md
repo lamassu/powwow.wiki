@@ -12,7 +12,7 @@ topicId
 Flow
 ====
 
-1. User Bob joins system via pairing. Bob subscribes to his keyTopicId and groupTopicId.
+1. User **Bob** joins system via pairing. Bob subscribes to his keyTopicId and groupTopicId.
 2. As part of pairing process, other users encrypt symmetric keys for group topics to Bob's public key.
 3. Bob pulls all the symmetric keys from his keyTopic and decrypts the keys.
 4. Bob pulls all of the topicIds from groupTopic.

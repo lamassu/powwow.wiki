@@ -20,3 +20,22 @@ topicId
 * Each user has its own **keyTopicId** which is communicated to other users during pairing. All new encrypted keys for the user are sent to this topic.
 * Each group of users has its own **groupTopicId**. This is where users in the group can learn about new topics.
 * Producers get a unique id from Merrimack for each symmetric key they generate, for encrypting records.
+
+record
+------
+
+Each event record is a protocol buffer structure made up of an unencrypted header and an encrypted body. 
+The message body structure is a Node.js buffer and is transparent to Powwow.
+
+```protobuf
+message Header {
+  required uint64 eventId = 1;
+  required uint64 topicId = 2;
+  required uint64 keyId = 3;
+}
+
+message EncryptedEvent {
+  required Header header = 1;
+  required bytes encryptedBody = 2;
+}
+```

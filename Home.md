@@ -52,8 +52,9 @@ enum KeyType {
 }
 
 message KeyRec {
-  required KeyType keyType = 1;
-  required bytes key = 2;
+  required uint64 keyId = 1;
+  required KeyType keyType = 2;
+  required bytes key = 3;
 }
 
 message EncryptedKey {

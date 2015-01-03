@@ -41,12 +41,22 @@ The message body can be a Node.js buffer that's transparent to Powwow or a speci
 message Header {
   required uint64 eventId = 1;
   required uint64 topicId = 2;
-  required uint64 keyId = 3;
+  optional uint64 keyId = 3;
+}
+
+enum EventBodyType {
+  PUBLIC_KEY_REC = 0;
+}
+
+message UnencryptedEvent {
+  required Header header = 1;
+  required EventBodyType eventBodyType = 2;
+  required bytes body = 3;
 }
 
 message EncryptedEvent {
   required Header header = 1;
-  required bytes encryptedBody = 2;
+  optional bytes encryptedBody = 2;
 }
 ```
 
@@ -73,10 +83,19 @@ special powwow topics
 
 ### userTopic
 
-This is where new users announce themselves. This topic is **unencrypted**.
+This is where new users announce themselves. The PublicKeyRec is sent as an UnencryptedEvent.
+
+**Note: The UserRole enum is defined by the application using Powwow.**
 
 ```protobuf
-message userEvent {
+message PublicKeyRec {
+  required uint64 userId = 1;
+  required uint64 publicKeyId = 2;
+  required uint64 keyTopicId = 3;
+  required PublicKeyType publicKeyType = 4;
+  required bytes publicKey = 5;
+  required UserRole userRole = 6;
+  optional string userName = 7;
 }
 ```
 

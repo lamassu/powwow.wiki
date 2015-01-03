@@ -25,7 +25,7 @@ events
 ------
 
 Each event record is a protocol buffer structure made up of an unencrypted header and an encrypted body. 
-The message body structure is a Node.js buffer and is transparent to Powwow.
+The message body can be a Node.js buffer that's transparent to Powwow or a special Powwow body, as we define later on.
 
 ```protobuf
 message Header {
@@ -60,5 +60,29 @@ message KeyRec {
 message EncryptedKey {
   required uint64 publicKeyId = 1;
   required bytes encryptedKeyRec = 2;
+}
+```
+
+special powwow events
+---------------------
+
+*Note: these all get encrypted in the event body and can't be seen by the server*
+
+### New topic event
+
+There will probably be more stuff to help users figure out what topics to listen on.
+
+```protobuf
+enum TopicType {
+  POWWOW_KEY_TOPIC = 0;
+  POWWOW_GROUP_TOPIC = 1;
+  OTHER = 2;
+}
+
+messsage NewTopicEvent {
+  required uint64 topicId = 1;
+  required string name = 2;
+  optional TopicType topicType = 3;
+  optional TopicGroup topicGroup = 4;
 }
 ```

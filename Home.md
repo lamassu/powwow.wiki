@@ -47,6 +47,10 @@ A producer can start encrypting events with a new symmetric key at any time. It 
 versions of the key to all consumers. The key is encrypted to the public key of each consumer.
 
 ```protobuf
+enum KeyType {
+  NACL_SECRETBOX = 0;
+}
+
 message KeyRec {
   required KeyType keyType = 1;
   required bytes key = 2;

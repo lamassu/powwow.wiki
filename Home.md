@@ -1,6 +1,8 @@
 Flow
 ====
 
+## New user comes online
+
 1. User **Bob** joins system via pairing. Bob subscribes to his keyTopicId and groupTopicId.
 2. As part of pairing process, other users encrypt symmetric keys for group topics to Bob's public key.
 3. Bob pulls all the symmetric keys from his keyTopic and decrypts the keys.
@@ -8,6 +10,14 @@ Flow
 5. Bob subscribes to all the new topics from the previous step.
 6. Bob gets all the events from the new topics and decrypts their contents with the associated symmetric keys.
 7. Bob is now up to date and can continue processing and publishing events.
+
+## Producer creates a new topic
+
+1. Get unique ids from Merrimack for topicId, keyId.
+2. Generate secret key.
+3. Publish secret key to all consumers' keyTopics, using the EncryptedKeyEvent.
+4. Publish the new topic to the groupTopic, using NewTopicEvent.
+5. Start publishing events to the topic.
 
 Structure
 =======

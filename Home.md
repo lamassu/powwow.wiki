@@ -21,7 +21,7 @@ topicId
 * Each group of users has its own **groupTopicId**. This is where users in the group can learn about new topics.
 * Producers get a unique id from Merrimack for each symmetric key they generate, for encrypting records.
 
-record
+events
 ------
 
 Each event record is a protocol buffer structure made up of an unencrypted header and an encrypted body. 

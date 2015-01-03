@@ -83,6 +83,5 @@ messsage NewTopicEvent {
   required uint64 topicId = 1;
   required string name = 2;
   optional TopicType topicType = 3;
-  optional TopicGroup topicGroup = 4;
 }
 ```

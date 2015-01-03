@@ -85,7 +85,7 @@ special powwow topics
 
 This is where new users announce themselves. The PublicKeyRec is sent as an UnencryptedEvent.
 
-**Note: The UserRole enum is defined by the application using Powwow.**
+*The UserRole enum is defined by the application using Powwow.*
 
 ```protobuf
 message PublicKeyRec {
@@ -99,7 +99,7 @@ message PublicKeyRec {
 }
 ```
 
-*Note: the rest of these all get encrypted in the event body and can't be seen by the server*
+*The rest of these all get encrypted in the event body and can't be seen by the server*
 
 ### clusterTopic
 

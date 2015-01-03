@@ -79,7 +79,7 @@ enum TopicType {
   OTHER = 2;
 }
 
-messsage NewTopicEvent {
+message NewTopicEvent {
   required uint64 topicId = 1;
   required string name = 2;
   optional TopicType topicType = 3;

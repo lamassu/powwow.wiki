@@ -56,11 +56,6 @@ message KeyRec {
   required KeyType keyType = 2;
   required bytes key = 3;
 }
-
-message EncryptedKey {
-  required uint64 publicKeyId = 1;
-  required bytes encryptedKeyRec = 2;
-}
 ```
 
 special powwow events
@@ -83,5 +78,16 @@ message NewTopicEvent {
   required uint64 topicId = 1;
   required string name = 2;
   optional TopicType topicType = 3;
+}
+```
+
+### Encrypted key event
+
+A producer that creates a new symmetric encrypting key sends this event to each consumer's keyTopic.
+
+```protobuf
+message EncryptedKeyEvent {
+  required uint64 publicKeyId = 1;
+  required bytes encryptedKeyRec = 2;
 }
 ```

@@ -68,14 +68,26 @@ message KeyRec {
 }
 ```
 
-special powwow events
+special powwow topics
 ---------------------
 
-*Note: these all get encrypted in the event body and can't be seen by the server*
+### userTopic
 
-### New topic event
+This is where new users announce themselves. This topic is **unencrypted**.
 
-There will probably be more stuff to help users figure out what topics to listen on.
+```protobuf
+message userEvent {
+}
+```
+
+*Note: the rest of these all get encrypted in the event body and can't be seen by the server*
+
+### clusterTopic
+
+This is where users announce new topics of interest to the cluster. There is one of these topics
+for each cluster. There will probably be more stuff to help users figure out what topics to listen on.
+
+Subscribing to this topic means the user has joined the cluster.
 
 ```protobuf
 enum TopicType {

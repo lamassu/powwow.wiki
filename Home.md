@@ -15,7 +15,8 @@ Structure
 topicId
 -------
 
-* Each **topicId** is a UUID.
-* Users will have to know the specific uuids.
-* Each user has its own **keyTopicId** which is communicated to other user during pairing. All new encrypted keys for the user are sent to this topic.
+* Producers get a unique id from Merrimack for each **topicId**.
+* Users will have to know the specific topicIds.
+* Each user has its own **keyTopicId** which is communicated to other users during pairing. All new encrypted keys for the user are sent to this topic.
 * Each group of users has its own **groupTopicId**. This is where users in the group can learn about new topics.
+* Producers get a unique id from Merrimack for each symmetric key they generate, for encrypting records.

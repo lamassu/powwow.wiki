@@ -39,3 +39,21 @@ message EncryptedEvent {
   required bytes encryptedBody = 2;
 }
 ```
+
+keys
+----
+
+A producer can start encrypting events with a new symmetric key at any time. It must publish encrypted 
+versions of the key to all consumers. The key is encrypted to the public key of each consumer.
+
+```protobuf
+message KeyRec {
+  required KeyType keyType = 1;
+  required bytes key = 2;
+}
+
+message EncryptedKey {
+  required uint64 publicKeyId = 1;
+  required bytes encryptedKeyRec = 2;
+}
+```

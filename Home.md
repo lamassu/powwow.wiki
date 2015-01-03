@@ -132,3 +132,7 @@ message EncryptedKeyEvent {
   required bytes encryptedKeyRec = 2;
 }
 ```
+
+### Inbox
+
+Each user has its own inboxTopic, where it can receive private messages from other users.
